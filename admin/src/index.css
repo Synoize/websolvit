@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+* {
+    scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+@theme {
+  /* Custom colors */
+  --color-primary-dark: #a72b21;
+  --color-primary-light: #a72a2177;
+  --color-secondary-dark: #2b2857;
+  --color-secondary-light: #2b285777;
+  --color-white: #fff;
+  --color-white-light: #9ca3af;
+  --color-black: #000;
+  --color-black-light: #404040;
+}

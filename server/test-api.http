@@ -1,0 +1,275 @@
+### WebSolvIt API Test Collection
+### Base URL: http://localhost:5000
+
+# ============================================
+# HEALTH CHECK
+# ============================================
+GET http://localhost:5000/health
+
+###
+
+# ============================================
+# AUTHENTICATION
+# ============================================
+
+# Register Admin User
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+    "firstName": "Admin",
+    "lastName": "User",
+    "username": "adminuser",
+    "email": "admin@websolvit.com",
+    "password": "Admin@1234",
+    "confirmPassword": "Admin@1234",
+    "role": "admin",
+    "phone": "9876543210"
+}
+
+###
+
+# Register Client User
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+    "firstName": "Client",
+    "lastName": "User",
+    "username": "clientuser",
+    "email": "client@websolvit.com",
+    "password": "Client@1234",
+    "confirmPassword": "Client@1234",
+    "role": "client",
+    "phone": "9876543211"
+}
+
+###
+
+# Login (Admin)
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "usernameOrEmail": "admin@websolvit.com",
+    "password": "Admin@1234"
+}
+
+###
+
+# Login (Client)
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "usernameOrEmail": "client@websolvit.com",
+    "password": "Client@1234"
+}
+
+###
+
+# Get Current User Profile
+GET http://localhost:5000/api/auth/me
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+###
+
+# Update Profile
+PATCH http://localhost:5000/api/auth/update-profile
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+{
+    "firstName": "Updated",
+    "phone": "1234567890"
+}
+
+###
+
+# Change Password
+POST http://localhost:5000/api/auth/change-password
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+{
+    "currentPassword": "Admin@1234",
+    "newPassword": "NewPass@1234",
+    "confirmNewPassword": "NewPass@1234"
+}
+
+###
+
+# Logout
+POST http://localhost:5000/api/auth/logout
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+###
+
+# ============================================
+# WEBSITE PAGES (PUBLIC)
+# ============================================
+
+# Get Navigation Pages
+GET http://localhost:5000/api/pages/navigation
+
+###
+
+# Get Page by Slug (Public)
+GET http://localhost:5000/api/pages/slug/home
+
+###
+
+# ============================================
+# WEBSITE PAGES (ADMIN/EMPLOYEE ONLY)
+# ============================================
+
+# Get All Pages
+GET http://localhost:5000/api/pages
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+###
+
+# Get All Pages with Search
+GET http://localhost:5000/api/pages?search=home
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+###
+
+# Get All Pages by Status
+GET http://localhost:5000/api/pages?status=published
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+###
+
+# Get Single Page by ID
+GET http://localhost:5000/api/pages/PAGE_ID_HERE
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+###
+
+# Create New Page
+POST http://localhost:5000/api/pages
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+{
+    "slug": "test-page",
+    "title": "Test Page",
+    "subtitle": "A test page for demonstration",
+    "meta": {
+        "title": "Test Page - WebSolvIt",
+        "description": "This is a test page",
+        "keywords": ["test", "demo"]
+    },
+    "sections": [
+        {
+            "order": 0,
+            "type": "hero",
+            "title": "Welcome",
+            "content": {
+                "headline": "Test Page Hero",
+                "subheadline": "This is a test"
+            },
+            "isVisible": true
+        },
+        {
+            "order": 1,
+            "type": "content",
+            "title": "About",
+            "content": {
+                "text": "This is test content"
+            },
+            "isVisible": true
+        }
+    ],
+    "template": "default",
+    "settings": {
+        "showInNav": true,
+        "navOrder": 5
+    },
+    "status": "draft"
+}
+
+###
+
+# Update Page
+PATCH http://localhost:5000/api/pages/PAGE_ID_HERE
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+{
+    "title": "Updated Test Page",
+    "status": "published"
+}
+
+###
+
+# Publish Page
+PATCH http://localhost:5000/api/pages/PAGE_ID_HERE/publish
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+###
+
+# Unpublish Page
+PATCH http://localhost:5000/api/pages/PAGE_ID_HERE/unpublish
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+###
+
+# Duplicate Page
+POST http://localhost:5000/api/pages/PAGE_ID_HERE/duplicate
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+###
+
+# Reorder Sections
+PATCH http://localhost:5000/api/pages/PAGE_ID_HERE/reorder-sections
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+{
+    "sectionOrders": [
+        {
+            "sectionId": "SECTION_ID_HERE",
+            "newOrder": 1
+        }
+    ]
+}
+
+###
+
+# Delete Page (Soft Delete)
+DELETE http://localhost:5000/api/pages/PAGE_ID_HERE
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+###
+
+# Restore Deleted Page
+PATCH http://localhost:5000/api/pages/PAGE_ID_HERE/restore
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+###
+
+# ============================================
+# AVATAR UPLOAD
+# ============================================
+
+# Upload Avatar
+POST http://localhost:5000/api/auth/upload-avatar
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="avatar"; filename="avatar.jpg"
+Content-Type: image/jpeg
+
+< ./avatar.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+###
+
+# Delete Avatar
+DELETE http://localhost:5000/api/auth/avatar
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+###
